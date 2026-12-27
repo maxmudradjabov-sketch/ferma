@@ -148,7 +148,7 @@ const H1=m=>el('h1',{tabindex:'-1',style:'outline:0'},m);
 function boshSahifa(){const ag=DATA.agentlar,n=ag.length,so=n+' '+(n%10===1&&n%100!==11?'агент':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'агента':'агентов');
  return el('div',{class:'sahifa'},el('div',{class:'bosh'},el('div',{},H1('Ферма агентов'),el('p',{},'Выберите дверь')),
  el('button',{class:'ish-tugma neon',onclick:()=>och('ishchilar')},svgEl('<svg width="18" height="18" viewBox="0 0 20 20" fill="#2fe0c8" aria-hidden="true"><circle cx="10" cy="6" r="4.500"/><path d="M1 18q0-7 9-7t9 7z"/></svg>'),'Сотрудники')),
- svgEl(`<svg class="robot" viewBox="0 -2 120 120" aria-hidden="true">${ROBOT}</svg>`),el('div',{class:'disp'},'Диспетчер'),
+ svgEl(`<svg class="robot" viewBox="0 -2 120 120" aria-hidden="true">${ROBOT}</svg>`),el('div',{class:'disp'},'Boss room'),
  svgEl(`<svg class="oqim" viewBox="0 0 358 44" aria-hidden="true"><path class="nuqta" d="M140 3C96 12 88 18 88 38" stroke="${C1}"/><path class="nuqta" d="M218 3C262 12 270 18 270 38" stroke="${C2}"/><path d="M82 34l6 8 6-8" fill="none" stroke="${C1}" stroke-width="2.4"/><path d="M264 34l6 8 6-8" fill="none" stroke="${C2}" stroke-width="2.4"/></svg>`),
  el('div',{class:'eshiklar magistral'},
   el('button',{class:'eshik neon',onclick:()=>och('eshik1')},el('span',{class:'raqam'},'1'),ark(C1,OT),el('b',{},'Chess Facts',el('br'),'and News'),el('div',{class:'yuzlar'},ag.map(a=>portret(a,'border-color:'+rang(a.rang)))),el('div',{class:'h',style:DATA.pauza?'--n:#ffbd4a':null},so+(DATA.pauza?' на паузе':' в работе'))),
