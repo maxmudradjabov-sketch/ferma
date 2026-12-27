@@ -58,6 +58,9 @@ button.neon:active{filter:brightness(1.25)}
 .katak{display:flex;gap:4px}.katak i{flex:1;height:15px;max-width:26px;border-radius:4px;border:1.5px solid #50647f}.katak .t{border-color:var(--c);background:color-mix(in srgb,var(--c) 28%,transparent)}.katak .y1{border-color:var(--c);background:var(--c)}
 .uzuq{border-top:2.5px dashed var(--c)}
 .ofis{position:relative;aspect-ratio:390/262;overflow:hidden}.ofis img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;display:block}
+.belgi{display:grid;place-items:center;color:var(--c);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 26%,transparent),transparent 72%),var(--pan)}.agent .belgi{width:94px;height:96px;border-radius:10px;border:1.5px solid var(--c);flex:none}.belgi svg{width:52%;filter:drop-shadow(0 0 6px var(--c))}
+.ofis .belgi{height:100%}.ofis .belgi svg{width:27%;margin-top:-6%}
+.boss{display:block;margin:0 auto;border-radius:18px;padding:0 14px}.boss .disp{display:inline-flex;align-items:center;min-height:36px;border:1.6px solid #2fe0c8;border-radius:12px;padding:0 14px;color:#eaf4ff;font-size:15px;font-weight:700}.boss .soni{position:static;margin-left:8px}
 .ofis:after{content:'';position:absolute;inset:0;background:linear-gradient(#050a1680 0,#050a1600 26%,#050a1600 70%,var(--fon) 100%)}
 .ofis .orqa{position:absolute;left:14px;top:12px;z-index:2;background:#050a16cc;border:1px solid #ffffff40;border-radius:13px;padding:0 14px;color:#fff}
 .hisobot{padding:0 16px;position:relative;margin-top:-28px;z-index:3}.hisobot .v{color:var(--kul);margin:3px 0 12px}
@@ -96,7 +99,15 @@ const BAYROQ={
 
 BAYROQ.it='<rect width="33" height="24" fill="#fff"/><rect width="11" height="24" fill="#009246"/><rect x="22" width="11" height="24" fill="#ce2b37"/>';
 const RASM=k=>['iz','to','an','re','se'].includes(k)?k:'iz';
-const portret=(a,s)=>el('img',{src:`img/${RASM(a.odam)}.jpg`,alt:'',style:s||null});
+// 3D rasmi hali yo'q agentlar: o'rniga belgi
+const BELGI={
+ di:'<path d="M5 15l3 13h16l3-13-6.500 5L16 8l-4.500 12z"/>',
+ st:'<circle cx="16" cy="16" r="11"/><path d="M21 11l-3 7-7 3 3-7z"/>',
+ dz:'<path d="M16 5a11 11 0 1 0 0 22c3 0 2-3 1.500-4.500S19 19 22 19h2.500c2 0 2.500-2 2.500-4C27 9 22 5 16 5z"/><path d="M10 15h.1M14 10h.1M20 11h.1"/>',
+ nz:'<path d="M16 4l10 4v8c0 6-4.500 10-10 12C10.500 26 6 22 6 16V8z"/><path d="M11 16l4 4 7-8"/>',
+ me:'<path d="M5 13v6h5l11 6V7l-11 6z"/><path d="M25 12q3 4 0 8"/>'};
+const belgi=k=>`<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BELGI[k]}</svg>`;
+const portret=(a,s)=>BELGI[a.odam]?el('span',{class:'belgi',style:s||null},svgEl(belgi(a.odam))):el('img',{src:`img/${RASM(a.odam)}.jpg`,alt:'',style:s||null});
 const ranglab=c=>'--c:'+rang(c);
 const ark=(c,ich)=>svgEl(`<svg class="ark" viewBox="0 0 100 104" aria-hidden="true"><path d="M2 104V32Q2 2 32 2H68Q98 2 98 32V104Z" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="3.5"/><g transform="translate(23 27) scale(1.35)" color="#eafffb">${ich}</g></svg>`);
 const OT='<path d="M11 35C11 26 17 24 17.500 19C14 20 11 23 8 21C5 19 7 16 10 13C11.500 9 14 7 18 6L19 2L23 5.500C31 9 32 19 28 35Z" fill="currentColor"/><circle cx="16.500" cy="12.500" r="1.600" fill="#fff"/><rect x="7" y="34" width="25" height="5" rx="2" fill="currentColor"/>',CHIROQ='<path d="M20 2C11 2 6 9 6 15.500C6 22 12 24 13 30H27C28 24 34 22 34 15.500C34 9 29 2 20 2Z" fill="#ffd34d"/><path d="M22 7L13.500 18H19L17.500 26L27 14H21Z" fill="#33206e"/><rect x="13" y="31.500" width="14" height="3.500" rx="1.700" fill="#33206e"/><rect x="15" y="36.500" width="10" height="3" rx="1.500" fill="#33206e"/>',ROBOT='<path d="M60 14V4" stroke="#2fe0c8" stroke-width="3"/><circle cx="60" cy="4" r="4" fill="#2fe0c8"/><path d="M26 18H94L104 32V62L94 74H26L16 62V32Z" fill="#dfeaf5"/><path d="M26 18H94L104 32H16Z" fill="#fff"/><path d="M30 34H90L95 40V56L88 64H32L25 56V40Z" fill="#071120"/><path d="M37 52q7-10 14 0M69 52q7-10 14 0" fill="none" stroke="#2fe0c8" stroke-width="4.500" stroke-linecap="round"/><rect x="6" y="38" width="10" height="20" rx="4" fill="#9db3c9"/><rect x="104" y="38" width="10" height="20" rx="4" fill="#9db3c9"/><path d="M36 80H84L92 90L84 114H36L28 90Z" fill="#c9d8e8"/><path d="M52 86H68V108H52Z" fill="#071120"/><g transform="translate(50.5 86.5) scale(0.48)"><path d="M11 35C11 26 17 24 17.500 19C14 20 11 23 8 21C5 19 7 16 10 13C11.500 9 14 7 18 6L19 2L23 5.500C31 9 32 19 28 35Z" fill="#2fe0c8"/><circle cx="16.500" cy="12.500" r="1.600" fill="#fff"/><rect x="7" y="34" width="25" height="5" rx="2" fill="#2fe0c8"/></g><path d="M28 90L12 104M92 90L108 104" stroke="#9db3c9" stroke-width="8" stroke-linecap="round"/>';
@@ -153,7 +164,7 @@ const H1=m=>el('h1',{tabindex:'-1',style:'outline:0'},m);
 function boshSahifa(){const ag=eshikda('eshik1');
  return el('div',{class:'sahifa'},el('div',{class:'bosh'},el('div',{},H1('Ферма агентов'),el('p',{},'Выберите дверь')),
  el('button',{class:'ish-tugma neon',onclick:()=>och('ishchilar')},svgEl('<svg width="18" height="18" viewBox="0 0 20 20" fill="#2fe0c8" aria-hidden="true"><circle cx="10" cy="6" r="4.500"/><path d="M1 18q0-7 9-7t9 7z"/></svg>'),'Сотрудники')),
- svgEl(`<svg class="robot" viewBox="0 -2 120 120" aria-hidden="true">${ROBOT}</svg>`),el('div',{class:'disp'},'Boss room'),
+ el('button',{class:'boss',style:'text-align:center',onclick:()=>och('boss')},svgEl(`<svg class="robot" viewBox="0 -2 120 120" aria-hidden="true">${ROBOT}</svg>`),el('span',{class:'disp'},'Boss room',(n=>n?el('span',{class:'soni'},String(n)):null)(eshikda('boss').reduce((j,a)=>j+(a.son||0),0)))),
  svgEl(`<svg class="oqim" viewBox="0 0 358 44" aria-hidden="true"><path class="nuqta" d="M140 3C96 12 88 18 88 38" stroke="${C1}"/><path class="nuqta" d="M218 3C262 12 270 18 270 38" stroke="${C2}"/><path d="M82 34l6 8 6-8" fill="none" stroke="${C1}" stroke-width="2.4"/><path d="M264 34l6 8 6-8" fill="none" stroke="${C2}" stroke-width="2.4"/></svg>`),
  el('div',{class:'eshiklar magistral'},
   el('button',{class:'eshik neon',onclick:()=>och('eshik1')},el('span',{class:'raqam'},'1'),ark(C1,OT),el('b',{},'Chess Facts',el('br'),'and News'),el('div',{class:'yuzlar'},ag.map(kichikYuz)),el('div',{class:'h',style:DATA.pauza?'--n:#ffbd4a':null},nechta(ag.length))),
@@ -169,8 +180,9 @@ const boshIchi=e=>{const ag=eshikda(e.id);return el('div',{class:'sahifa',style:
 const ishchilar=()=>el('div',{class:'sahifa'},boshQism(),H1('Сотрудники'),DATA.agentlar.map(a=>{const i=a.ishchi;return i?el('div',{class:'ishchi neon',style:ranglab(a.rang)},portret(a),
  el('div',{class:'info'},el('b',{},i.ism),el('div',{class:'l'},i.lavozim||a.nom),el('dl',{},el('div',{},el('dt',{},'Возраст'),el('dd',{},String(i.yosh))),el('div',{},el('dt',{},'Страна'),el('dd',{},BAYROQ[i.bayroq]?svgEl(`<svg class="bayroq" viewBox="0 0 33 24" aria-hidden="true">${BAYROQ[i.bayroq]}</svg>`):null,i.davlat))))):null}));
 function hisobot(a){const k=keyingi(a.jadval),v=[a.tekshirilgan?'Проверка: '+vaqtMatn(a.tekshirilgan):null,DATA.pauza?'сейчас на паузе':k?'следующая: '+k:null].filter(Boolean).join(' · ')||a.vazifa;
- return el('div',{style:ranglab(a.rang)},el('div',{class:'ofis'},boshQism(),el('img',{src:`img/${RASM(a.odam)}-ofis.jpg`,alt:''})),el('div',{class:'hisobot'},H1(a.nom),el('div',{class:'v'},v[0].toUpperCase()+v.slice(1)),a.bloklar.map(b=>BLOK[b.tur]?BLOK[b.tur](b,a):null)))}
-const SAHIFA={bosh:boshSahifa,eshik1,ishchilar,...Object.fromEntries(ESHIK.map(e=>[e.id,()=>boshIchi(e)]))};
+ return el('div',{style:ranglab(a.rang)},el('div',{class:'ofis'},boshQism(),BELGI[a.odam]?portret(a):el('img',{src:`img/${RASM(a.odam)}-ofis.jpg`,alt:''})),el('div',{class:'hisobot'},H1(a.nom),el('div',{class:'v'},v[0].toUpperCase()+v.slice(1)),a.bloklar.map(b=>BLOK[b.tur]?BLOK[b.tur](b,a):null)))}
+const boss=()=>el('div',{class:'sahifa'},boshQism(),H1('Boss room'),el('p',{},'Эти агенты управляют всеми направлениями'),kartalar(eshikda('boss')));
+const SAHIFA={bosh:boshSahifa,eshik1,boss,ishchilar,...Object.fromEntries(ESHIK.map(e=>[e.id,()=>boshIchi(e)]))};
 function chiz(){const a=DATA.agentlar.find(x=>x.id===ochiq);if(!a&&!SAHIFA[ochiq])ochiq='bosh';ILOVA.replaceChildren(a?hisobot(a):SAHIFA[ochiq]());
  const t=tg();if(t&&t.BackButton)ochiq==='bosh'?t.BackButton.hide():t.BackButton.show()}
 function ot(id,joy){JOY[ochiq]=scrollY;ochiq=id;chiz();scrollTo(0,joy||0);const h=ILOVA.querySelector('h1');if(h)h.focus({preventScroll:true})}
