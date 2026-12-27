@@ -94,7 +94,8 @@ const BAYROQ={
  de:'<rect width="33" height="8" fill="#000"/><rect y="8" width="33" height="8" fill="#d00"/><rect y="16" width="33" height="8" fill="#ffce00"/>',
  uz:'<rect width="33" height="24" fill="#fff"/><rect width="33" height="7.500" fill="#0099b5"/><rect y="16.500" width="33" height="7.500" fill="#1eb53a"/><path d="M0 8h33M0 16h33" stroke="#ce1126"/><circle cx="5" cy="3.700" r="2.700" fill="#fff"/><circle cx="6.200" cy="3.700" r="2.700" fill="#0099b5"/><g fill="#fff"><circle cx="11" cy="5.500" r=".6"/><circle cx="13.500" cy="5.500" r=".6"/><circle cx="16" cy="5.500" r=".6"/><circle cx="13.500" cy="3.500" r=".6"/><circle cx="16" cy="3.500" r=".6"/><circle cx="16" cy="1.700" r=".6"/></g>'};
 
-const RASM=k=>['iz','to','an','re'].includes(k)?k:'iz';
+BAYROQ.it='<rect width="33" height="24" fill="#fff"/><rect width="11" height="24" fill="#009246"/><rect x="22" width="11" height="24" fill="#ce2b37"/>';
+const RASM=k=>['iz','to','an','re','se'].includes(k)?k:'iz';
 const portret=(a,s)=>el('img',{src:`img/${RASM(a.odam)}.jpg`,alt:'',style:s||null});
 const ranglab=c=>'--c:'+rang(c);
 const ark=(c,ich)=>svgEl(`<svg class="ark" viewBox="0 0 100 104" aria-hidden="true"><path d="M2 104V32Q2 2 32 2H68Q98 2 98 32V104Z" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="3.5"/><g transform="translate(23 27) scale(1.35)" color="#eafffb">${ich}</g></svg>`);
@@ -141,27 +142,32 @@ function olchov(q){const f=q.jami?Math.min(1,q.son/q.jami):0,a=Math.PI*(1-f),x=3
 const SHAM='<path d="M8 6v28M20 3v26M32 9v28" stroke="#eafffb" stroke-width="2" stroke-linecap="round"/><rect x="4" y="13" width="8" height="15" rx="1.500" fill="#ff7566"/><rect x="16" y="8" width="8" height="14" rx="1.500" fill="#3ddc97"/><rect x="28" y="14" width="8" height="17" rx="1.500" fill="#3ddc97"/>';
 const BOT='<path d="M20 7V2" stroke="#ff7fc0" stroke-width="2.500"/><circle cx="20" cy="2" r="2.500" fill="#ff7fc0"/><rect x="4" y="7" width="32" height="23" rx="7" fill="#eaf4ff"/><rect x="8" y="11" width="24" height="15" rx="4" fill="#071120"/><path d="M13 23v-4M18 23v-8M23 23v-5M28 23v-9" stroke="#ff7fc0" stroke-width="3" stroke-linecap="round"/><path d="M12 36h16" stroke="#9db3c9" stroke-width="5" stroke-linecap="round"/>';
 const ESHIK=[{id:'eshik2',raqam:2,nom:['IQ Test','Quiz Blitz'],rang:C2,belgi:CHIROQ},{id:'eshik3',raqam:3,nom:['Trading'],rang:'#ffbd4a',belgi:SHAM},{id:'eshik4',raqam:4,nom:['Бот Анализ'],izoh:'YouTube и Instagram',rang:'#ff7fc0',belgi:BOT}];
-const boshEshik=i=>{const e=ESHIK[i];return el('button',{class:'eshik neon',style:'--c:'+e.rang,onclick:()=>och(e.id)},el('span',{class:'raqam'},String(e.raqam)),ark(e.rang,e.belgi),el('b',{},e.nom[0],e.nom[1]?[el('br'),e.nom[1]]:null),e.izoh?el('div',{class:'kichik kul'},e.izoh):null,el('div',{class:'yuzlar'},[0,1,2].map(()=>el('i',{},'+'))),el('div',{class:'h',style:'--n:#50647f'},'Скоро открытие'))};
+// agent qaysi eshik ortida ishlashi: a.eshik (yozilmagan bo'lsa, 1-eshik)
+const eshigi=a=>a.eshik||'eshik1',eshikda=id=>DATA.agentlar.filter(a=>eshigi(a)===id);
+const nechta=n=>n+' '+(n%10===1&&n%100!==11?'агент':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'агента':'агентов')+(DATA.pauza?' на паузе':' в работе');
+const kichikYuz=a=>portret(a,'border-color:'+rang(a.rang));
+const boshEshik=i=>{const e=ESHIK[i],ag=eshikda(e.id);return el('button',{class:'eshik neon',style:'--c:'+e.rang,onclick:()=>och(e.id)},el('span',{class:'raqam'},String(e.raqam)),ark(e.rang,e.belgi),el('b',{},e.nom[0],e.nom[1]?[el('br'),e.nom[1]]:null),e.izoh?el('div',{class:'kichik kul'},e.izoh):null,el('div',{class:'yuzlar'},ag.map(kichikYuz),Array.from({length:Math.max(0,3-ag.length)},()=>el('i',{},'+'))),ag.length?el('div',{class:'h',style:DATA.pauza?'--n:#ffbd4a':null},nechta(ag.length)):el('div',{class:'h',style:'--n:#50647f'},'Скоро открытие'))};
 // ---- sahifalar
 const boshQism=()=>el('button',{class:'orqa',onclick:orqaga},'‹ Назад');
 const H1=m=>el('h1',{tabindex:'-1',style:'outline:0'},m);
-function boshSahifa(){const ag=DATA.agentlar,n=ag.length,so=n+' '+(n%10===1&&n%100!==11?'агент':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'агента':'агентов');
+function boshSahifa(){const ag=eshikda('eshik1');
  return el('div',{class:'sahifa'},el('div',{class:'bosh'},el('div',{},H1('Ферма агентов'),el('p',{},'Выберите дверь')),
  el('button',{class:'ish-tugma neon',onclick:()=>och('ishchilar')},svgEl('<svg width="18" height="18" viewBox="0 0 20 20" fill="#2fe0c8" aria-hidden="true"><circle cx="10" cy="6" r="4.500"/><path d="M1 18q0-7 9-7t9 7z"/></svg>'),'Сотрудники')),
  svgEl(`<svg class="robot" viewBox="0 -2 120 120" aria-hidden="true">${ROBOT}</svg>`),el('div',{class:'disp'},'Boss room'),
  svgEl(`<svg class="oqim" viewBox="0 0 358 44" aria-hidden="true"><path class="nuqta" d="M140 3C96 12 88 18 88 38" stroke="${C1}"/><path class="nuqta" d="M218 3C262 12 270 18 270 38" stroke="${C2}"/><path d="M82 34l6 8 6-8" fill="none" stroke="${C1}" stroke-width="2.4"/><path d="M264 34l6 8 6-8" fill="none" stroke="${C2}" stroke-width="2.4"/></svg>`),
  el('div',{class:'eshiklar magistral'},
-  el('button',{class:'eshik neon',onclick:()=>och('eshik1')},el('span',{class:'raqam'},'1'),ark(C1,OT),el('b',{},'Chess Facts',el('br'),'and News'),el('div',{class:'yuzlar'},ag.map(a=>portret(a,'border-color:'+rang(a.rang)))),el('div',{class:'h',style:DATA.pauza?'--n:#ffbd4a':null},so+(DATA.pauza?' на паузе':' в работе'))),
+  el('button',{class:'eshik neon',onclick:()=>och('eshik1')},el('span',{class:'raqam'},'1'),ark(C1,OT),el('b',{},'Chess Facts',el('br'),'and News'),el('div',{class:'yuzlar'},ag.map(kichikYuz)),el('div',{class:'h',style:DATA.pauza?'--n:#ffbd4a':null},nechta(ag.length))),
   boshEshik(0)),
  svgEl(`<svg class="oqim past" viewBox="0 0 358 34" aria-hidden="true"><path class="nuqta" d="M179 0C179 16 88 6 88 28" stroke="${ESHIK[1].rang}"/><path class="nuqta" d="M179 0C179 16 270 6 270 28" stroke="${ESHIK[2].rang}"/><path d="M82 24l6 8 6-8" fill="none" stroke="${ESHIK[1].rang}" stroke-width="2.4"/><path d="M264 24l6 8 6-8" fill="none" stroke="${ESHIK[2].rang}" stroke-width="2.4"/></svg>`),
  el('div',{class:'eshiklar'},boshEshik(1),boshEshik(2)),
  DATA.holat?el('div',{class:'olchov neon tinch'},el('b',{},'Состояние фермы'),el('div',{},DATA.holat.map(olchov))):null,
  el('div',{class:'boshjoy'},'Свободная дверь'),el('p',{class:'vaqt'},'Данные обновлены: '+vaqtMatn(DATA.yangilangan)))}
-const eshik1=()=>el('div',{class:'sahifa'},boshQism(),H1('Chess Facts and News'),el('p',{},'Нажмите на офис агента'),el('div',{class:'zinapoya'},DATA.agentlar.map(a=>el('button',{class:'agent neon',style:ranglab(a.rang),onclick:()=>och(a.id)},portret(a),
- el('div',{class:'m'},el('b',{},a.nom),el('div',{class:'hol'},a.holat),a.mini&&MINI[a.mini.tur]?el('div',{class:'mini'},MINI[a.mini.tur](a.mini)):null),a.son?el('span',{class:'soni'},String(a.son)):null))));
-const boshIchi=e=>el('div',{class:'sahifa',style:'--c:'+e.rang},boshQism(),H1(e.nom.join(' ')),el('p',{},e.izoh||'Комнаты для новых агентов'),el('div',{class:'xonalar'},[0,1,2,3].map(()=>el('div',{'aria-hidden':'true'},'+'))),el('div',{class:'karta',style:'margin-top:14px'},el('div',{class:'t'},'Здесь пока нет агентов'),el('div',{class:'d'},'Когда они появятся, их офисы и отчёты откроются за этой дверью.')));
+const kartalar=ag=>el('div',{class:'zinapoya'},ag.map(a=>el('button',{class:'agent neon',style:ranglab(a.rang),onclick:()=>och(a.id)},portret(a),
+ el('div',{class:'m'},el('b',{},a.nom),el('div',{class:'hol'},a.holat),a.mini&&MINI[a.mini.tur]?el('div',{class:'mini'},MINI[a.mini.tur](a.mini)):null),a.son?el('span',{class:'soni'},String(a.son)):null)));
+const eshik1=()=>el('div',{class:'sahifa'},boshQism(),H1('Chess Facts and News'),el('p',{},'Нажмите на офис агента'),kartalar(eshikda('eshik1')));
+const boshIchi=e=>{const ag=eshikda(e.id);return el('div',{class:'sahifa',style:'--c:'+e.rang},boshQism(),H1(e.nom.join(' ')),el('p',{},ag.length?'Нажмите на офис агента':e.izoh||'Комнаты для новых агентов'),ag.length?kartalar(ag):null,el('div',{class:'xonalar'},(ag.length?[0,1]:[0,1,2,3]).map(()=>el('div',{'aria-hidden':'true'},'+'))),ag.length?null:el('div',{class:'karta',style:'margin-top:14px'},el('div',{class:'t'},'Здесь пока нет агентов'),el('div',{class:'d'},'Когда они появятся, их офисы и отчёты откроются за этой дверью.')))};
 const ishchilar=()=>el('div',{class:'sahifa'},boshQism(),H1('Сотрудники'),DATA.agentlar.map(a=>{const i=a.ishchi;return i?el('div',{class:'ishchi neon',style:ranglab(a.rang)},portret(a),
- el('div',{class:'info'},el('b',{},i.ism),el('div',{class:'l'},a.nom),el('dl',{},el('div',{},el('dt',{},'Возраст'),el('dd',{},String(i.yosh))),el('div',{},el('dt',{},'Страна'),el('dd',{},BAYROQ[i.bayroq]?svgEl(`<svg class="bayroq" viewBox="0 0 33 24" aria-hidden="true">${BAYROQ[i.bayroq]}</svg>`):null,i.davlat))))):null}));
+ el('div',{class:'info'},el('b',{},i.ism),el('div',{class:'l'},i.lavozim||a.nom),el('dl',{},el('div',{},el('dt',{},'Возраст'),el('dd',{},String(i.yosh))),el('div',{},el('dt',{},'Страна'),el('dd',{},BAYROQ[i.bayroq]?svgEl(`<svg class="bayroq" viewBox="0 0 33 24" aria-hidden="true">${BAYROQ[i.bayroq]}</svg>`):null,i.davlat))))):null}));
 function hisobot(a){const k=keyingi(a.jadval),v=[a.tekshirilgan?'Проверка: '+vaqtMatn(a.tekshirilgan):null,DATA.pauza?'сейчас на паузе':k?'следующая: '+k:null].filter(Boolean).join(' · ')||a.vazifa;
  return el('div',{style:ranglab(a.rang)},el('div',{class:'ofis'},boshQism(),el('img',{src:`img/${RASM(a.odam)}-ofis.jpg`,alt:''})),el('div',{class:'hisobot'},H1(a.nom),el('div',{class:'v'},v[0].toUpperCase()+v.slice(1)),a.bloklar.map(b=>BLOK[b.tur]?BLOK[b.tur](b,a):null)))}
 const SAHIFA={bosh:boshSahifa,eshik1,ishchilar,...Object.fromEntries(ESHIK.map(e=>[e.id,()=>boshIchi(e)]))};
@@ -169,7 +175,7 @@ function chiz(){const a=DATA.agentlar.find(x=>x.id===ochiq);if(!a&&!SAHIFA[ochiq
  const t=tg();if(t&&t.BackButton)ochiq==='bosh'?t.BackButton.hide():t.BackButton.show()}
 function ot(id,joy){JOY[ochiq]=scrollY;ochiq=id;chiz();scrollTo(0,joy||0);const h=ILOVA.querySelector('h1');if(h)h.focus({preventScroll:true})}
 function och(id){const t=tg();if(t&&t.HapticFeedback)try{t.HapticFeedback.impactOccurred('light')}catch(e){}ot(id)}
-function orqaga(){if(!DATA||ochiq==='bosh')return;const u=DATA.agentlar.some(x=>x.id===ochiq)?'eshik1':'bosh';ot(u,JOY[u])}
+function orqaga(){if(!DATA||ochiq==='bosh')return;const a=DATA.agentlar.find(x=>x.id===ochiq),u=a?eshigi(a):'bosh';ot(u,JOY[u])}
 // ---- ma'lumot: AES-GCM bilan shifrlangan, kalitsiz o'qib bo'lmaydi
 const b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 // Kalit havolada turmaydi: egasi uni bir marta kiritadi, u telefonida va o'zining Telegram xotirasida saqlanadi.
