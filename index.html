@@ -155,9 +155,11 @@ const BOT='<path d="M20 7V2" stroke="#ff7fc0" stroke-width="2.500"/><circle cx="
 const ESHIK=[{id:'eshik2',raqam:2,nom:['IQ Test','Quiz Blitz'],rang:C2,belgi:CHIROQ},{id:'eshik3',raqam:3,nom:['Trading'],rang:'#ffbd4a',belgi:SHAM},{id:'eshik4',raqam:4,nom:['Бот Анализ'],izoh:'YouTube и Instagram',rang:'#ff7fc0',belgi:BOT}];
 // agent qaysi eshik ortida ishlashi: a.eshik (yozilmagan bo'lsa, 1-eshik)
 const eshigi=a=>a.eshik||'eshik1',eshikda=id=>DATA.agentlar.filter(a=>eshigi(a)===id);
-const nechta=n=>n+' '+(n%10===1&&n%100!==11?'агент':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'агента':'агентов')+(DATA.pauza?' на паузе':' в работе');
+// DATA.pauza: true (hammasi), false yoki to'xtab turgan eshiklar ro'yxati
+const pauzada=e=>Array.isArray(DATA.pauza)?DATA.pauza.includes(e):!!DATA.pauza;
+const nechta=(n,e)=>n+' '+(n%10===1&&n%100!==11?'агент':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'агента':'агентов')+(pauzada(e)?' на паузе':' в работе');
 const kichikYuz=a=>portret(a,'border-color:'+rang(a.rang));
-const boshEshik=i=>{const e=ESHIK[i],ag=eshikda(e.id);return el('button',{class:'eshik neon',style:'--c:'+e.rang,onclick:()=>och(e.id)},el('span',{class:'raqam'},String(e.raqam)),ark(e.rang,e.belgi),el('b',{},e.nom[0],e.nom[1]?[el('br'),e.nom[1]]:null),e.izoh?el('div',{class:'kichik kul'},e.izoh):null,el('div',{class:'yuzlar'},ag.map(kichikYuz),Array.from({length:Math.max(0,3-ag.length)},()=>el('i',{},'+'))),ag.length?el('div',{class:'h',style:DATA.pauza?'--n:#ffbd4a':null},nechta(ag.length)):el('div',{class:'h',style:'--n:#50647f'},'Скоро открытие'))};
+const boshEshik=i=>{const e=ESHIK[i],ag=eshikda(e.id);return el('button',{class:'eshik neon',style:'--c:'+e.rang,onclick:()=>och(e.id)},el('span',{class:'raqam'},String(e.raqam)),ark(e.rang,e.belgi),el('b',{},e.nom[0],e.nom[1]?[el('br'),e.nom[1]]:null),e.izoh?el('div',{class:'kichik kul'},e.izoh):null,el('div',{class:'yuzlar'},ag.map(kichikYuz),Array.from({length:Math.max(0,3-ag.length)},()=>el('i',{},'+'))),ag.length?el('div',{class:'h',style:pauzada(e.id)?'--n:#ffbd4a':null},nechta(ag.length,e.id)):el('div',{class:'h',style:'--n:#50647f'},'Скоро открытие'))};
 // ---- sahifalar
 const boshQism=()=>el('button',{class:'orqa',onclick:orqaga},'‹ Назад');
 const H1=m=>el('h1',{tabindex:'-1',style:'outline:0'},m);
@@ -167,7 +169,7 @@ function boshSahifa(){const ag=eshikda('eshik1');
  el('button',{class:'boss',style:'text-align:center',onclick:()=>och('boss')},svgEl(`<svg class="robot" viewBox="0 -2 120 120" aria-hidden="true">${ROBOT}</svg>`),el('span',{class:'disp'},'Boss room',(n=>n?el('span',{class:'soni'},String(n)):null)(eshikda('boss').reduce((j,a)=>j+(a.son||0),0)))),
  svgEl(`<svg class="oqim" viewBox="0 0 358 44" aria-hidden="true"><path class="nuqta" d="M140 3C96 12 88 18 88 38" stroke="${C1}"/><path class="nuqta" d="M218 3C262 12 270 18 270 38" stroke="${C2}"/><path d="M82 34l6 8 6-8" fill="none" stroke="${C1}" stroke-width="2.4"/><path d="M264 34l6 8 6-8" fill="none" stroke="${C2}" stroke-width="2.4"/></svg>`),
  el('div',{class:'eshiklar magistral'},
-  el('button',{class:'eshik neon',onclick:()=>och('eshik1')},el('span',{class:'raqam'},'1'),ark(C1,OT),el('b',{},'Chess Facts',el('br'),'and News'),el('div',{class:'yuzlar'},ag.map(kichikYuz)),el('div',{class:'h',style:DATA.pauza?'--n:#ffbd4a':null},nechta(ag.length))),
+  el('button',{class:'eshik neon',onclick:()=>och('eshik1')},el('span',{class:'raqam'},'1'),ark(C1,OT),el('b',{},'Chess Facts',el('br'),'and News'),el('div',{class:'yuzlar'},ag.map(kichikYuz)),el('div',{class:'h',style:pauzada('eshik1')?'--n:#ffbd4a':null},nechta(ag.length,'eshik1'))),
   boshEshik(0)),
  svgEl(`<svg class="oqim past" viewBox="0 0 358 34" aria-hidden="true"><path class="nuqta" d="M179 0C179 16 88 6 88 28" stroke="${ESHIK[1].rang}"/><path class="nuqta" d="M179 0C179 16 270 6 270 28" stroke="${ESHIK[2].rang}"/><path d="M82 24l6 8 6-8" fill="none" stroke="${ESHIK[1].rang}" stroke-width="2.4"/><path d="M264 24l6 8 6-8" fill="none" stroke="${ESHIK[2].rang}" stroke-width="2.4"/></svg>`),
  el('div',{class:'eshiklar'},boshEshik(1),boshEshik(2)),
@@ -179,7 +181,7 @@ const eshik1=()=>el('div',{class:'sahifa'},boshQism(),H1('Chess Facts and News')
 const boshIchi=e=>{const ag=eshikda(e.id);return el('div',{class:'sahifa',style:'--c:'+e.rang},boshQism(),H1(e.nom.join(' ')),el('p',{},ag.length?'Нажмите на офис агента':e.izoh||'Комнаты для новых агентов'),ag.length?kartalar(ag):null,el('div',{class:'xonalar'},(ag.length?[0,1]:[0,1,2,3]).map(()=>el('div',{'aria-hidden':'true'},'+'))),ag.length?null:el('div',{class:'karta',style:'margin-top:14px'},el('div',{class:'t'},'Здесь пока нет агентов'),el('div',{class:'d'},'Когда они появятся, их офисы и отчёты откроются за этой дверью.')))};
 const ishchilar=()=>el('div',{class:'sahifa'},boshQism(),H1('Сотрудники'),DATA.agentlar.map(a=>{const i=a.ishchi;return i?el('div',{class:'ishchi neon',style:ranglab(a.rang)},portret(a),
  el('div',{class:'info'},el('b',{},i.ism),el('div',{class:'l'},i.lavozim||a.nom),el('dl',{},el('div',{},el('dt',{},'Возраст'),el('dd',{},String(i.yosh))),el('div',{},el('dt',{},'Страна'),el('dd',{},BAYROQ[i.bayroq]?svgEl(`<svg class="bayroq" viewBox="0 0 33 24" aria-hidden="true">${BAYROQ[i.bayroq]}</svg>`):null,i.davlat))))):null}));
-function hisobot(a){const k=keyingi(a.jadval),v=[a.tekshirilgan?'Проверка: '+vaqtMatn(a.tekshirilgan):null,DATA.pauza?'сейчас на паузе':k?'следующая: '+k:null].filter(Boolean).join(' · ')||a.vazifa;
+function hisobot(a){const k=keyingi(a.jadval),v=[a.tekshirilgan?'Проверка: '+vaqtMatn(a.tekshirilgan):null,pauzada(eshigi(a))?'сейчас на паузе':k?'следующая: '+k:null].filter(Boolean).join(' · ')||a.vazifa;
  return el('div',{style:ranglab(a.rang)},el('div',{class:'ofis'},boshQism(),BELGI[a.odam]?portret(a):el('img',{src:`img/${RASM(a.odam)}-ofis.jpg`,alt:''})),el('div',{class:'hisobot'},H1(a.nom),el('div',{class:'v'},v[0].toUpperCase()+v.slice(1)),a.bloklar.map(b=>BLOK[b.tur]?BLOK[b.tur](b,a):null)))}
 const boss=()=>el('div',{class:'sahifa'},boshQism(),H1('Boss room'),el('p',{},'Эти агенты управляют всеми направлениями'),kartalar(eshikda('boss')));
 const SAHIFA={bosh:boshSahifa,eshik1,boss,ishchilar,...Object.fromEntries(ESHIK.map(e=>[e.id,()=>boshIchi(e)]))};
